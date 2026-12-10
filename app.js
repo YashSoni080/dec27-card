@@ -136,6 +136,14 @@
   }
 
   envelopeTrigger.addEventListener("click", openCard);
+  envelopeTrigger.addEventListener(
+    "touchend",
+    (e) => {
+      e.preventDefault();
+      openCard();
+    },
+    { passive: false }
+  );
   envelopeTrigger.addEventListener("keydown", (e) => {
     if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
