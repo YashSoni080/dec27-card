@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#f7ebe1" />
+  <title>Happy Birthday, Bhawna ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <main class="viewport-stage">
+    <!-- ==================== ENVELOPE COVER ==================== -->
+    <section id="envelope-screen" class="envelope-screen" aria-label="Birthday Envelope">
+      <div class="envelope-wrapper" id="envelope-trigger" role="button" tabindex="0" aria-label="Open birthday card for Bhawna">
+        <div class="envelope-back"></div>
+        <div class="envelope-letter-peek">
+          <span>27 December</span>
+        </div>
+        <div class="envelope-pocket"></div>
+        <div class="envelope-flap"></div>
+
+        <div class="envelope-label">
+          <p class="env-date">27 · XII</p>
+          <p class="env-to">For Bhawna</p>
+          <p class="env-sub">A little birthday note</p>
+        </div>
+
+        <div class="wax-seal" aria-hidden="true">
+          <div class="wax-seal-inner">
+            <span>B</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="tap-hint">Tap the seal to open</p>
+    </section>
+
+    <!-- ==================== INSIDE BIRTHDAY CARD ==================== -->
+    <section id="card-stage" class="card-stage hidden" aria-label="Birthday Card">
+      <div class="greeting-card">
+        <div class="paper-grain" aria-hidden="true"></div>
+        <div class="card-inner-frame" aria-hidden="true"></div>
+
+        <div class="pages-track" id="pages-track">
+          <!-- PAGE 1: COVER INSIDE -->
+          <article class="card-page active" data-page="0">
+            <div class="page-top-meta">
+              <span class="pill-date">27 December</span>
+            </div>
+
+            <div class="hero-heading">
+              <p class="eyebrow">Happy Birthday,</p>
+              <h1 class="script-name">Bhawna</h1>
+            </div>
+
+            <div class="hero-polaroid-wrap">
+              <div class="washi-tape"></div>
+              <figure class="polaroid hero-polaroid">
+                <img src="assets/photos/01-hero.webp" alt="Bhawna smiling under fairy lights" loading="eager" />
+                <figcaption>My favorite person ✨</figcaption>
+              </figure>
+            </div>
+
+            <p class="hero-subtitle">
+              To my best friend — the one who makes every ordinary day brighter.
+            </p>
+          </article>
+
+          <!-- PAGE 2: POLAROID STACK -->
+          <article class="card-page" data-page="1">
+            <div class="page-top-meta">
+              <span class="pill-date">Best Friend Moments</span>
+            </div>
+
+            <h2 class="section-title">Frames of You</h2>
+            <p class="stack-instruction">Tap the photo to flip through</p>
+
+            <div class="polaroid-stack" id="polaroid-stack" aria-label="Interactive photo stack">
+              <!-- Populated by app.js -->
+            </div>
+
+            <div class="stack-footer">
+              <span class="photo-counter" id="photo-counter">1 / 6</span>
+            </div>
+          </article>
+
+          <!-- PAGE 3: HEARTFELT LETTER + WISH -->
+          <article class="card-page" data-page="2">
+            <div class="page-top-meta">
+              <span class="pill-date">From Your Best Friend</span>
+            </div>
+
+            <div class="letter-scroll">
+              <h2 class="letter-salutation">Dear Bhawna,</h2>
+              <div class="letter-body">
+                <p>
+                  Happy Birthday to the most wonderful best friend I could ever ask for!
+                </p>
+                <p>
+                  Thank you for being my safe place, my favorite person to laugh with, and the constant warmth in my life. No matter how many Decembers pass, I hope you always keep that effortless smile and bright energy you carry everywhere.
+                </p>
+                <p>
+                  Here’s to more late-night talks, spontaneous plans, and a year ahead filled with everything that makes you truly happy.
+                </p>
+              </div>
+              <p class="letter-sign">— Always cheering for you, Yash</p>
+            </div>
+
+            <div class="wish-box">
+              <button id="wish-btn" class="wish-btn" type="button">
+                <span class="candle-icon" aria-hidden="true">🕯️</span>
+                <span class="wish-btn-text">Make a Wish</span>
+              </button>
+              <p id="wish-message" class="wish-message" aria-live="polite"></p>
+            </div>
+          </article>
+        </div>
+
+        <!-- CARD NAVIGATION BAR -->
+        <footer class="card-nav">
+          <button id="prev-btn" class="nav-arrow" type="button" aria-label="Previous page" disabled>
+            ←
+          </button>
+
+          <div class="page-dots" id="page-dots" role="tablist" aria-label="Card pages">
+            <button class="dot active" type="button" data-goto="0" aria-label="Page 1"></button>
+            <button class="dot" type="button" data-goto="1" aria-label="Page 2"></button>
+            <button class="dot" type="button" data-goto="2" aria-label="Page 3"></button>
+          </div>
+
+          <button id="next-btn" class="nav-arrow" type="button" aria-label="Next page">
+            →
+          </button>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
