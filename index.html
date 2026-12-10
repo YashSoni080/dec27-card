@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
   <canvas id="fx-canvas" aria-hidden="true"></canvas>
@@ -69,6 +69,11 @@
             <p class="hero-subtitle">
               To my best friend — the one who makes every ordinary day brighter.
             </p>
+
+            <div class="page-swipe-hint" aria-hidden="true">
+              <span>Swipe or tap</span>
+              <span class="hint-arrow">→</span>
+            </div>
           </article>
 
           <!-- PAGE 2: POLAROID STACK -->
@@ -78,10 +83,17 @@
             </div>
 
             <h2 class="section-title">Frames of You</h2>
-            <p class="stack-instruction">Tap the photo to flip through</p>
+            <p class="stack-instruction">Tap or swipe right for next photo</p>
 
-            <div class="polaroid-stack" id="polaroid-stack" aria-label="Interactive photo stack">
-              <!-- Populated by app.js -->
+            <div class="polaroid-stack-wrap">
+              <div class="polaroid-stack" id="polaroid-stack" aria-label="Interactive photo stack">
+                <!-- Populated by app.js -->
+              </div>
+              <div class="photo-guide" id="photo-guide" aria-hidden="true">
+                <span class="guide-hand">👆</span>
+                <span class="guide-text">Tap or swipe right</span>
+                <span class="guide-arrow">→</span>
+              </div>
             </div>
 
             <div class="stack-footer">
@@ -141,6 +153,6 @@
     </section>
   </main>
 
-  <script src="app.js?v=2"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>

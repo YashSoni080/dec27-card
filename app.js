@@ -213,8 +213,12 @@
   /* ==================== POLAROID STACK ==================== */
   const stackEl = document.getElementById("polaroid-stack");
   const counterEl = document.getElementById("photo-counter");
+  const photoGuide = document.getElementById("photo-guide");
   let stackOrder = PHOTOS.map((_, idx) => idx);
   let isAnimatingStack = false;
+  let stackSwiped = false;
+  let stackTouchX = 0;
+  let stackTouchY = 0;
 
   const REST_TRANSFORMS = [
     "rotate(-1.5deg) translateY(0px) scale(1)",
@@ -253,14 +257,18 @@
     counterEl.textContent = `${activeNum} / ${PHOTOS.length}`;
   }
 
-  function cycleStack() {
+  function cycleStack(direction = "right") {
     if (isAnimatingStack) return;
     const cards = stackEl.querySelectorAll(".stack-card");
     const topCard = cards[cards.length - 1];
     if (!topCard) return;
 
+    if (photoGuide) {
+      photoGuide.classList.add("hidden");
+    }
+
     isAnimatingStack = true;
-    topCard.classList.add("flick-out");
+    topCard.classList.add(direction === "left" ? "flick-out-left" : "flick-out-right");
 
     setTimeout(() => {
       const first = stackOrder.shift();
@@ -270,7 +278,39 @@
     }, 340);
   }
 
-  stackEl.addEventListener("click", cycleStack);
+  stackEl.addEventListener(
+    "touchstart",
+    (e) => {
+      if (e.touches.length !== 1) return;
+      stackSwiped = false;
+      stackTouchX = e.touches[0].clientX;
+      stackTouchY = e.touches[0].clientY;
+    },
+    { passive: true }
+  );
+
+  stackEl.addEventListener(
+    "touchend",
+    (e) => {
+      if (e.changedTouches.length !== 1) return;
+      const dx = e.changedTouches[0].clientX - stackTouchX;
+      const dy = e.changedTouches[0].clientY - stackTouchY;
+      if (Math.abs(dx) > 30 && Math.abs(dx) > Math.abs(dy)) {
+        e.stopPropagation();
+        stackSwiped = true;
+        cycleStack(dx > 0 ? "right" : "left");
+      }
+    },
+    { passive: true }
+  );
+
+  stackEl.addEventListener("click", () => {
+    if (stackSwiped) {
+      stackSwiped = false;
+      return;
+    }
+    cycleStack("right");
+  });
   renderStack();
 
   /* ==================== MAKE A WISH BUTTON ==================== */
