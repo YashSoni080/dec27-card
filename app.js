@@ -115,11 +115,22 @@
   const envelopeScreen = document.getElementById("envelope-screen");
   const envelopeTrigger = document.getElementById("envelope-trigger");
   const cardStage = document.getElementById("card-stage");
+  const narazModal = document.getElementById("naraz-modal");
+  const narazYes = document.getElementById("naraz-yes");
+  const narazNo = document.getElementById("naraz-no");
+  const narazReply = document.getElementById("naraz-reply");
   let isOpened = false;
+
+  function showNarazPrompt() {
+    if (isOpened) return;
+    narazReply.textContent = "";
+    narazModal.classList.remove("hidden");
+  }
 
   function openCard() {
     if (isOpened) return;
     isOpened = true;
+    narazModal.classList.add("hidden");
     envelopeTrigger.classList.add("opened");
 
     const rect = envelopeTrigger.getBoundingClientRect();
@@ -135,19 +146,29 @@
     }, 1300);
   }
 
-  envelopeTrigger.addEventListener("click", openCard);
+  envelopeTrigger.addEventListener("click", showNarazPrompt);
   envelopeTrigger.addEventListener(
     "touchend",
     (e) => {
       e.preventDefault();
-      openCard();
+      showNarazPrompt();
     },
     { passive: false }
   );
   envelopeTrigger.addEventListener("keydown", (e) => {
     if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
-      openCard();
+      showNarazPrompt();
+    }
+  });
+
+  narazYes.addEventListener("click", openCard);
+  narazNo.addEventListener("click", () => {
+    narazReply.textContent = "Rhnde Fir 😔";
+  });
+  narazModal.addEventListener("click", (e) => {
+    if (e.target === narazModal) {
+      narazModal.classList.add("hidden");
     }
   });
 

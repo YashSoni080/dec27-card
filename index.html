@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="styles.css?v=5" />
 </head>
 <body>
   <canvas id="fx-canvas" aria-hidden="true"></canvas>
@@ -41,6 +41,18 @@
       </div>
 
       <p class="tap-hint">Tap the seal to open</p>
+
+      <!-- PRE-OPEN QUESTION PROMPT -->
+      <div id="naraz-modal" class="naraz-modal hidden" role="dialog" aria-modal="true" aria-labelledby="naraz-question">
+        <div class="naraz-card">
+          <p id="naraz-question" class="naraz-question">Abhi bhi naraz hai kya?</p>
+          <div class="naraz-actions">
+            <button id="naraz-yes" class="naraz-btn naraz-yes" type="button">Yes</button>
+            <button id="naraz-no" class="naraz-btn naraz-no" type="button">No</button>
+          </div>
+          <p id="naraz-reply" class="naraz-reply" aria-live="polite"></p>
+        </div>
+      </div>
     </section>
 
     <!-- ==================== INSIDE BIRTHDAY CARD ==================== -->
@@ -156,6 +168,6 @@
     </section>
   </main>
 
-  <script src="app.js?v=4"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>

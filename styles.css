@@ -312,6 +312,99 @@ body {
   50% { opacity: 1; }
 }
 
+/* ==================== PRE-OPEN QUESTION MODAL ==================== */
+.naraz-modal {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(53, 36, 39, 0.28);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+
+.naraz-modal.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.naraz-card {
+  width: min(300px, 84vw);
+  background: var(--card-paper);
+  border: 1px solid var(--card-border);
+  border-radius: 22px;
+  padding: 24px 20px 20px;
+  text-align: center;
+  box-shadow: 0 24px 50px rgba(53, 36, 39, 0.24);
+  transform: scale(1) translateY(0);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.naraz-modal.hidden .naraz-card {
+  transform: scale(0.92) translateY(12px);
+}
+
+.naraz-question {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--rose-deep);
+  line-height: 1.25;
+  margin-bottom: 18px;
+}
+
+.naraz-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.naraz-btn {
+  flex: 1;
+  max-width: 112px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.naraz-btn:active {
+  transform: scale(0.95);
+}
+
+.naraz-yes {
+  border: none;
+  background: linear-gradient(135deg, var(--rose-mid) 0%, var(--rose-deep) 100%);
+  color: #fffaf6;
+  box-shadow: 0 8px 18px rgba(140, 59, 74, 0.26);
+}
+
+.naraz-no {
+  border: 1px solid rgba(140, 59, 74, 0.32);
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--rose-deep);
+}
+
+.naraz-reply {
+  margin-top: 14px;
+  min-height: 1.3em;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.22rem;
+  font-weight: 600;
+  color: var(--ink-main);
+}
+
 /* ==================== INSIDE CARD STAGE ==================== */
 .card-stage {
   position: relative;
