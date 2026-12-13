@@ -162,10 +162,10 @@
     }
   });
 
-  narazYes.addEventListener("click", openCard);
-  narazNo.addEventListener("click", () => {
+  narazYes.addEventListener("click", () => {
     narazReply.textContent = "Rhnde Fir 😔";
   });
+  narazNo.addEventListener("click", openCard);
   narazModal.addEventListener("click", (e) => {
     if (e.target === narazModal) {
       narazModal.classList.add("hidden");
